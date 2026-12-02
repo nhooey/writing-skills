@@ -1,6 +1,6 @@
 ---
 name: writing-hygiene-declarative-statements
-description: |
+description: >-
   Write every artifact as state: a snapshot says what is true, a delta says
   what became true (before → after), and neither narrates the steps that
   got there. Classify the artifact first: docs, code comments, SKILL.md
