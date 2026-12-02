@@ -1,5 +1,5 @@
 {
-  description = "writing-hygiene-concrete-context: Agent skill — open with what the project does and which part the text concerns, then name every file, command, flag and value instead of pointing at it, with an example for each behaviour";
+  description = "writing-hygiene-concrete-context: Agent skill — open with what the project does and which part the text concerns, then name every file, command, flag and value instead of pointing at it";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
