@@ -30,6 +30,7 @@ Each skill is a self-contained directory under [`skills/`](skills/) with a
 | [`writing-hygiene-group-by-reader-action`](skills/writing-hygiene-group-by-reader-action/SKILL.md)     | Sort a long run of items into groups by what the reader does with each, counted, ordered, each kind marked by an emoji.    |
 | [`writing-hygiene-progressive-disclosure`](skills/writing-hygiene-progressive-disclosure/SKILL.md)     | Lead with the summary and what needs action, then the groups; fold the detail away, or put it last where nothing folds.    |
 | [`writing-hygiene-line-breaks-for-reading`](skills/writing-hygiene-line-breaks-for-reading/SKILL.md)   | In code and config, break lines for the reader, never pack items to save lines; config list literals one element per line. |
+| [`writing-hygiene-concrete-context`](skills/writing-hygiene-concrete-context/SKILL.md)                 | Open with what the project does and which part the text concerns, then name each thing instead of pointing at it.          |
 
 ## Install
 
@@ -52,6 +53,7 @@ Package outputs:
 - `agent-skill-nhooey-writing-hygiene-group-by-reader-action`
 - `agent-skill-nhooey-writing-hygiene-progressive-disclosure`
 - `agent-skill-nhooey-writing-hygiene-line-breaks-for-reading`
+- `agent-skill-nhooey-writing-hygiene-concrete-context`
 
 ## Development
 
