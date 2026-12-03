@@ -1,20 +1,30 @@
 ---
 name: writing-hygiene-concrete-context
-description: Load before writing a commit message, PR body, GitHub issue, report, message to another project, subagent brief or reply. Opens with the context a reader new to the project needs, before any mechanism, and names each thing instead of pointing at it.
+description: Load before writing any prose, report, issue, commit message, pull request, brief or reply. Qualifies ambiguous or domain-specific terms with only the context the surrounding setting leaves out, and names each thing instead of pointing at it.
 tags: [writing, style]
 ---
 
 # Concrete context
 
-_The writer knows the project; the reader often doesn't. Open with the context they need, then name everything._
+_Every term and reference carries enough context to be unambiguous where it is read — and no more._
 
-- **Context first.** Before any mechanism, say in a sentence or two what the project does and which part of it the text concerns. A reader who has never seen the repository can say after the first paragraph what the thing is and what changed.
-- **Name, don't point.** Replace "later commands", "the steps", "the rule", "the fix above" with the command, file, flag, field or value itself, and define a term the project coined at its first use. Each sentence still makes sense read alone. Give an example only where a sentence alone would be unclear.
+- **Qualify ambiguous terms at first mention.**
+  When a word can mean more than one thing ("window", "tab", "profile", "session", "client", "rule"), attach the qualifier the reader needs in this setting: "Chrome or Brave browser tab", not "tab"; "the HTTP client", not "the client".
+  Define a coined or domain-specific term in a phrase at its first use.
+- **Give only the context the setting leaves out.**
+  Check what the reader already sees around the text — the repository, thread, heading or title — and omit what it already establishes.
+  Do not open with a boilerplate overview of the whole subject, and do not repeat a qualifier once the passage has established it.
+- **Name, don't point.**
+  Replace "later commands", "the steps", "the rule" or "the fix above" with the specific command, file, flag, field or value itself, so each sentence still makes sense read alone.
+  Give an example only where a sentence alone would be unclear.
+
+Before: "Close duplicate tabs when two windows share a URL."
+After: "Close duplicate Chrome or Brave browser tabs when two browser windows share a URL."
 
 Before: "Every later command needs the steps, so they must come from the plan and a snapshot alone."
 After: "`bumpwave status` and `bumpwave retry` rebuild the list of pull requests to open, one per repository, from `bumpwave.toml` and `.bumpwave/snapshot.json` alone, since `run` may have stopped before reaching some of them."
 
-`writing-hygiene-refer-by-canonical-label` sets the form of each label.
+The `writing-hygiene-refer-by-canonical-label` skill sets the form of each label.
 
 ## Your preferences
 
