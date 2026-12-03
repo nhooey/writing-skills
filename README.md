@@ -9,7 +9,7 @@ These skills cover the reasoning and apply to any format.
 The syntax of a given format, such as Markdown list indents, heading levels, table pipes, and escaping, lives in separate format skills such as `markdown-hygiene-syntax`.
 
 Each skill is a self-contained directory under [`skills/`](skills/) with a `SKILL.md` that an agent loads on demand.
-Skills are built by [`agent-skill-flake`](https://github.com/nhooey/agent-skill-flake).
+Skills are built by [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
 
 ## Skills
 
@@ -47,12 +47,12 @@ Package outputs:
 ```bash
 nix develop            # enter the dev shell; run `menu` to list commands
 fmt                    # nixfmt over *.nix, prettier over *.md / *.yaml
-check                  # nix flake check: formatting and agent-skill-flake's skill checks
+check                  # nix flake check: formatting and agent-skills-nix's skill checks
 ```
 
-Skill structure (frontmatter, `name`, `description`, `skillName`, and relative links) is held by agent-skill-flake's `skill-layout` and `skill-description` checks, which read their settings from [`skill-checks.toml`](skill-checks.toml).
-To run them from a checkout of agent-skill-flake rather than the version `flake.lock` pins:
+Skill structure (frontmatter, `name`, `description`, `skillName`, and relative links) is held by agent-skills-nix's `skill-layout` and `skill-description` checks, which read their settings from [`skill-checks.toml`](skill-checks.toml).
+To run them from a checkout of agent-skills-nix rather than the version `flake.lock` pins:
 
 ```bash
-nix flake check --override-input agent-skill-flake path:<agent-skill-flake checkout> --no-write-lock-file
+nix flake check --override-input agent-skills-nix path:<agent-skills-nix checkout> --no-write-lock-file
 ```
