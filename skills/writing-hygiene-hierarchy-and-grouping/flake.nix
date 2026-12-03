@@ -1,5 +1,5 @@
 {
-  description = "writing-hygiene-line-breaks-for-reading: Agent skill — break lines in code and config for the reader, never pack items onto a line to save lines or by width, keep config and manifest list literals one element per line, and keep it that way under nixfmt, prettier, black and ruff";
+  description = "writing-hygiene-hierarchy-and-grouping: Agent skill — build a shallow heading outline, group long runs by reader task with counts, and mark statuses consistently";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -12,7 +12,7 @@
     agent-skill-flake.lib.mkSkillFlake {
       inherit nixpkgs;
       source = import ../../source.nix;
-      skillName = "writing-hygiene-line-breaks-for-reading";
+      skillName = "writing-hygiene-hierarchy-and-grouping";
       src = ./.;
     };
 }
