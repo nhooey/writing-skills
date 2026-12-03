@@ -1,116 +1,65 @@
 ---
 name: writing-hygiene-declarative-statements
-description: >-
-  Write every artifact as state: a snapshot says what is true, a delta says
-  what became true (before → after), and neither narrates the steps that
-  got there. Classify the artifact first: docs, code comments, SKILL.md
-  files and plans' end-state nodes are snapshots; commits, PRs, turn
-  replies and release notes are deltas. Covers the `key: old → new`
-  notation, postconditions and invariants a test could check, describing
-  the semantic change rather than the textual one ("formatting only" when
-  nothing semantic changed), and the two word lists: timeless words a
-  snapshot avoids (currently, now, new, no longer, previously, dates…) and
-  narration a delta avoids (I, we, this commit, today, "as requested
-  by"…). Use when writing or reviewing docs, comments, skills, plans,
-  commit messages, PR bodies, release notes or an agent's turn replies.
+description: Load before writing or editing docs, code comments, skills, plan nodes, commit messages, pull request bodies, release notes, or replies. Classifies each artifact as a snapshot or a delta, states outcomes and before-to-after changes declaratively, and cuts narration and filler.
 tags: [writing, style]
 ---
 
 # Declarative statements
 
-_Write every artifact as state: a snapshot says what is true, a delta says what became true (before → after), and neither narrates the steps that got there._
-
-A reader wants the state: what holds, or what changed. The steps the
-writer took are the writer's story, and they bury the state under it.
+_Write every artifact as state: a snapshot says what is true, a delta says what became true (`before → after`), and neither narrates the steps that got there._
 
 ## Snapshot or delta: classify first
 
-Decide which the artifact is before writing a word:
-
 | Kind     | States                                  | Artifacts                                                   |
 | -------- | --------------------------------------- | ----------------------------------------------------------- |
-| Snapshot | what is true, read at any time          | docs, code comments, SKILL.md files, plans' end-state nodes |
-| Delta    | what became true, read against a before | commits, PRs, turn replies, release notes                   |
+| Snapshot | What is true, read at any time          | Docs, code comments, `SKILL.md` files, plan end-state nodes |
+| Delta    | What became true, read against a before | Commits, pull requests, turn replies, release notes         |
 
-A snapshot read a year later must still be true or plainly wrong, never
-"true as of when it was written". A delta is anchored to its change, so
-it can say what was true before.
+A snapshot read a year later must still be true or plainly wrong, never "true as of when it was written".
+A delta is anchored to its change, so it states what changed from before to after.
 
 ## State, not steps
 
-- **Snapshot:** "X is Y". "Retries cap at 5", not "we set retries to 5".
-- **Delta:** "X: before → after". "Retries: 3 → 5, because the upstream
-  rate-limits at 6 a minute", not "I looked at the logs, then bumped the
-  retry count".
+- **Snapshot:** `"Retries cap at 5"`, not `"we set retries to 5"`.
+- **Delta:** `"Retries: 3 → 5, because the upstream rate-limits at 6/min"`, not `"I checked the logs and bumped retries"`.
+- **Steps belong only where steps are the content:** a how-to, a runbook, or a plan's implementation node.
 
-Steps belong only where the steps are the content: a how-to, a runbook,
-a plan's implementation node.
+## Notation, postconditions, and semantic scope
 
-## Before → after notation
+- **Before → after notation:** write changed values as `key: old → new` (`timeout: 30s → 60s`, `default branch: main → trunk`), additions as `→ new`, and removals as `old →` (or state `"added"` and `"removed"` outright in a delta).
+- **Checkable postconditions and invariants:** state outcomes as present-tense claims a test can check (`"after apply, every repository has a ruleset named default"`), never `"should work"`, `"improved"`, or `"cleaned up"`.
+- **Semantic, not textual:** describe the behavior that changed (`"Requests with a BOM parse"`), not the edit (`"changed the regex on line 40"`).
+  When nothing semantic changed, say `"formatting only"` and stop.
 
-Write a changed value as `key: old → new`: `timeout: 30s → 60s`,
-`default branch: main → trunk`. For several, one per line or a table row
-each. An added thing is `→ new` and a removed one `old →`, or say
-"added" and "removed" outright in a delta.
+## Signal-to-noise and word lists
 
-## Postconditions and invariants
+Cut filler that adds words without adding state:
 
-State the outcome as a present-tense claim a test could check:
+- **Throat-clearing intros:** drop `"In this document we will…"`, `"Let's take a look at…"`, and `"Below is a summary of…"`.
+- **Restated diffs and redundant closings:** skip file-by-file change inventories and closing paragraphs that repeat the opening.
 
-- Postcondition: "after `apply`, every repository has a ruleset named
-  `default`".
-- Invariant: "the lock file's inputs match `flake.nix`'s".
+Keep timeless-breaking words out of **snapshots**:
 
-"Should work", "improved" and "cleaned up" are not checkable; name what
-holds afterwards.
+- `currently`, `now`, `new`, `no longer`, `existing`, `latest`
+- `soon`, `yet`, `used to`, `previously`, `as of`
+- dates and versions used as markers of when (`"since v3"`, `"in 2026"`)
 
-## Semantic, not textual
+Keep narration out of **deltas** (author and date are already recorded; `"now"` is fine only to mark the after side of a change):
 
-Describe the meaning that changed, not the characters. "Requests with a
-BOM now parse" over "changed the regex on line 40". When nothing
-semantic changed (reflowed text, renamed locals, reordered imports), say
-"formatting only" and stop.
-
-## Word lists
-
-Timeless words, kept out of snapshots, since each one dates the text:
-
-- currently, now, new, no longer, existing, latest
-- soon, yet, used to, previously, as of
-- dates and versions as markers of when ("since v3", "in 2026")
-
-Narration, kept out of deltas, since the change's date and author are
-already recorded:
-
-- I, we, this commit, this change
-- tonight, today, this morning, yesterday
-- "as requested by" (credit goes in a trailer or a byline)
-
-A delta may say "X now does Y": "now" there marks the after side of the
-change, not the time of writing.
+- `I`, `we`, `this commit`, `this change`
+- `tonight`, `today`, `this morning`, `yesterday`
+- `"as requested by"` (put credit in a trailer or byline)
 
 ## Credit
 
-The timeless list follows the reasoning of the
-[Google developer documentation style guide's "Timeless documentation"](https://developers.google.com/style/timeless-documentation)
-page, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-## When to apply
-
-- Writing or reviewing a doc, comment, skill or plan: it's a snapshot.
-- Writing or reviewing a commit, PR body, release note or turn reply:
-  it's a delta.
-- Shaping a list or table of changes, or referring to things a delta
-  changed.
+The timeless word list follows the [Google developer documentation style guide's "Timeless documentation"](https://developers.google.com/style/timeless-documentation) page, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Related skills
 
-When one of these applies and it's in your skill listing, load it
-without asking. If it isn't in your listing, tell the user which skill is
-missing and ask whether to install it from the same collection this skill
-came from; don't apply it from memory.
+When one of these applies and it's in your skill listing, load it without asking.
+If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
 
-- `writing-hygiene-prose-to-lists`: turning a run of before → after changes into a list.
+- `writing-hygiene-information-shape`: turning a run of `before → after` changes into a list or table.
 - `writing-hygiene-refer-by-canonical-label`: naming the things a delta changed by their canonical labels.
-- `git-hygiene-commit-message-format`: the commit message, the most common delta.
-- `git-hygiene-no-history-in-tracked-files`: tracked files are snapshots, and their history goes in commit messages.
+- `git-hygiene-commit-message-format`: commit message structure and length limits.
+- `git-hygiene-no-history-in-tracked-files`: tracked files hold current state; history belongs in commit messages.
