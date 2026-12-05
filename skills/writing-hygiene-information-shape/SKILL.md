@@ -18,6 +18,9 @@ _Match the shape of the writing to the structure of the data: prose for connecte
 | Graphs, flows, state machines, or sequences                            | Mermaid diagram                          | Indented list or short prose                |
 | Risks, warnings, or load-bearing caveats                               | Callout (`> [!WARNING]`, `> [!CAUTION]`) | Bold lead-in (`**Warning:**`) or blockquote |
 
+Do not mirror the prose-heavy shape of a source or reference document when a structured shape fits the data better.
+Reshape copied or adapted material on the first pass: convert three-plus inline runs into lists, multi-item comparisons and option matrices into tables, branching graphs into Mermaid diagrams, and hazards into callouts.
+
 ## Lists
 
 Convert an inline run of three or more parallel items into a flat or nested list, whatever separates them (commas, semicolons, slashes, `·`, or `<br/>`).
