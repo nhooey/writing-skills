@@ -1,10 +1,5 @@
 [description]
 skill-flake = true
 trigger-first = [
-  "writing-hygiene-concrete-context",
-  "writing-hygiene-declarative-statements",
-  "writing-hygiene-hierarchy-and-grouping",
-  "writing-hygiene-information-shape",
-  "writing-hygiene-progressive-disclosure",
-  "writing-hygiene-refer-by-canonical-label",
+  "writing-hygiene",
 ]

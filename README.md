@@ -13,14 +13,25 @@ Skills are built by [`agent-skills-nix`](https://github.com/nhooey/agent-skills-
 
 ## Skills
 
-| Skill                                                                                                  | What it does                                                                                                                                               |
-| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`writing-hygiene-information-shape`](skills/writing-hygiene-information-shape/SKILL.md)               | Pick the right shape (prose, list, table, Mermaid diagram, or callout) and structure lists and comparison tables for scanning.                             |
-| [`writing-hygiene-hierarchy-and-grouping`](skills/writing-hygiene-hierarchy-and-grouping/SKILL.md)     | Build a shallow heading outline, group long runs by reader task with counts summing to a total, and mark statuses consistently.                            |
-| [`writing-hygiene-progressive-disclosure`](skills/writing-hygiene-progressive-disclosure/SKILL.md)     | Order long documents into four depth layers (summary with totals and scope, actions, groups, detail) and fold or defer routine detail by medium.           |
-| [`writing-hygiene-concrete-context`](skills/writing-hygiene-concrete-context/SKILL.md)                 | Qualify ambiguous terms with only the context the setting leaves out, keep one term per concept, and pair abstract rules with concrete specifics.          |
-| [`writing-hygiene-declarative-statements`](skills/writing-hygiene-declarative-statements/SKILL.md)     | Classify each artifact as a snapshot or a delta, state outcomes and before-to-after changes declaratively, and cut narration and filler.                   |
-| [`writing-hygiene-refer-by-canonical-label`](skills/writing-hygiene-refer-by-canonical-label/SKILL.md) | Refer to each file, document, person, event, list item, or code spot by one canonical readable label with machine IDs in parentheses and pinned SHA links. |
+| Skill                                                | What it does                                                                                                                                                                   |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`writing-hygiene`](skills/writing-hygiene/SKILL.md) | Router skill covering structure, shape, hierarchy, progressive disclosure, concrete context, declarative state, and canonical labels via topic references under `references/`. |
+
+Topic references under [`skills/writing-hygiene/references/`](skills/writing-hygiene/references/):
+
+| Reference                                                                                      | What it covers                                                                                                                                             |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`information-shape.md`](skills/writing-hygiene/references/information-shape.md)               | Pick the right shape (prose, list, table, Mermaid diagram, or callout) and structure lists and comparison tables for scanning.                             |
+| [`hierarchy-and-grouping.md`](skills/writing-hygiene/references/hierarchy-and-grouping.md)     | Build a shallow heading outline, group long runs by reader task with counts summing to a total, and mark statuses consistently.                            |
+| [`progressive-disclosure.md`](skills/writing-hygiene/references/progressive-disclosure.md)     | Order long documents into four depth layers (summary with totals and scope, actions, groups, detail) and fold or defer routine detail by medium.           |
+| [`concrete-context.md`](skills/writing-hygiene/references/concrete-context.md)                 | Qualify ambiguous terms with only the context the setting leaves out, keep one term per concept, and pair abstract rules with concrete specifics.          |
+| [`declarative-statements.md`](skills/writing-hygiene/references/declarative-statements.md)     | Classify each artifact as a snapshot or a delta, state outcomes and before-to-after changes declaratively, and cut narration and filler.                   |
+| [`refer-by-canonical-label.md`](skills/writing-hygiene/references/refer-by-canonical-label.md) | Refer to each file, document, person, event, list item, or code spot by one canonical readable label with machine IDs in parentheses and pinned SHA links. |
+
+Optional companion files:
+
+- [`skills/writing-hygiene/harness/claude-code.md`](skills/writing-hygiene/harness/claude-code.md): Claude Code `!cat` preferences injection.
+- [`skills/writing-hygiene/model-tiers/standard.md`](skills/writing-hygiene/model-tiers/standard.md): worked before/after examples for each topic.
 
 ## Install
 
@@ -35,12 +46,7 @@ nix run github:nhooey/writing-skills#install
 Package outputs:
 
 - `agent-skills-nhooey-writing-all` — the aggregate of every skill (also `default`)
-- `agent-skill-nhooey-writing-hygiene-concrete-context`
-- `agent-skill-nhooey-writing-hygiene-declarative-statements`
-- `agent-skill-nhooey-writing-hygiene-hierarchy-and-grouping`
-- `agent-skill-nhooey-writing-hygiene-information-shape`
-- `agent-skill-nhooey-writing-hygiene-progressive-disclosure`
-- `agent-skill-nhooey-writing-hygiene-refer-by-canonical-label`
+- `agent-skill-nhooey-writing-hygiene`
 
 ## Development
 
