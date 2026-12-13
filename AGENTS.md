@@ -5,9 +5,10 @@ Each skill is a directory under `skills/` with a `SKILL.md` and its own `flake.n
 
 ## Build and test
 
-- `nix develop`: enter the dev shell, which installs the skills from the `skills-devshell/` sub-flake into `.agents/skills/`; run `menu` to list its commands.
+- `nix develop`: enter the dev shell; run `menu` to list its commands.
+- Project AI skills are declared in `.agents/skills.yaml` and reconciled with `nix run github:nhooey/agent-skills-nix#reconcile`.
 - `fmt`: format the repository, nixfmt over `*.nix` and prettier over `*.md` and `*.yaml`.
-- `check`: run `nix flake check`, which checks that every file is formatted and runs the checks agent-skills-nix's dev shell module adds.
+- `check`: run `nix flake check`, which checks that every file is formatted and runs agent-skills-nix's `skillChecks` module.
 - Skill structure is held by agent-skills-nix's `skill-layout` and `skill-description` checks: SKILL.md frontmatter is a strict-YAML mapping, its `name` matches the skill's directory, its `description` is within 1,024 characters, the skill's `flake.nix` builds the same `skillName`, and relative links resolve.
   They read their settings from `skill-checks.toml`, which turns on the `skill-flake` rule.
 - agent-skills-nix's `skill-description` check holds each skill listed under `trigger-first` in `skill-checks.toml` to a description that opens on `Load ` and stays within 500 characters.
