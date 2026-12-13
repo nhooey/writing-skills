@@ -63,11 +63,11 @@
         "unicode-cldr": "unicode-cldr"
       },
       "locked": {
-        "lastModified": 1796388787,
-        "narHash": "sha256-Di1mIcBCr3VCPiLxR6dM+y4CVKPCrX/ljudJSjY+yto=",
+        "lastModified": 1797160870,
+        "narHash": "sha256-93NyL5gYbCXCRVDAlXdZCfFEofHVJGUUmzlSdJjdQT8=",
         "owner": "nhooey",
         "repo": "document-skills",
-        "rev": "d5116677398307a474d3d49bdc378de75d7e044e",
+        "rev": "df713faaf83041f812cb3bc6046de80190625239",
         "type": "github"
       },
       "original": {
