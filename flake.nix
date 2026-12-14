@@ -13,10 +13,7 @@
     # `flakeModules.skillChecks` for `skill-layout` and `skill-description`.
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     devshell = {
       url = "github:numtide/devshell";
@@ -30,10 +27,9 @@
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
-    # Declared explicitly even though `agent-skills-nix` already pulls in
-    # `treefmt-nix` transitively: this flake owns its formatter toolchain
-    # rather than borrowing a dependency's. The consumers above `follows` this
-    # input so the whole tree resolves to one version.
+    # Declared explicitly so this flake owns its formatter toolchain rather
+    # than borrowing a dependency's. `document-skills` follows this input so
+    # the whole tree resolves to one version.
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -49,7 +45,7 @@
     }@inputs:
     let
       # The skills this repo outputs: every skill under ./skills built into
-      # per-skill packages plus the base install/preview apps.
+      # per-skill packages.
       base = agent-skills-nix.lib.mkAllSkillsFlake {
         inherit nixpkgs;
         source = import ./source.nix;
@@ -87,8 +83,6 @@
         { pkgs, system, ... }:
         {
           packages = base.packages.${system};
-
-          apps = base.apps.${system};
 
           devshells.default = {
             name = "writing-skills";
