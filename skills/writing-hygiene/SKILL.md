@@ -1,12 +1,24 @@
 ---
 name: writing-hygiene
-description: Load before writing or editing docs, reports, issues, PRs, plan nodes, commits, comments, or replies.
+description: Load when structuring reports, plans, or docs (lists, tables, headings, deltas); not for Markdown syntax or git commits.
 tags: [writing, style, structure]
 ---
 
 # Writing hygiene
 
 _State what is true or what changed, pick the shape that matches the data, and label everything unambiguously._
+
+## Core invariants
+
+- **3+ parallel items → list:** convert inline runs of three or more parallel items into a flat or nested list regardless of separator (commas, semicolons, slashes, `·`, or `<br/>`), including in code that emits Markdown or CLI summaries.
+- **2+ compared items → table:** use a table when comparing two or more items across shared properties (items as rows, linked canonical name in column 1, differing columns only, uniform properties pulled below, `—` or `N/A` for absent cells).
+- **Diagrams and callouts:** use Mermaid for branching flows or state machines in Mermaid-capable media (indented list in terminals), and reserve callouts for genuine hazards or breaking caveats.
+- **Snapshots vs. deltas:** write docs, comments, `SKILL.md` files, and plan end states as timeless snapshots (no `currently`, `now`, `new`, `no longer`, `existing`, `latest`, or date markers); write commits, PRs, and replies as deltas without narration (`I`, `we`, `this commit`, `today`).
+- **Declarative `before → after`:** write changed values as `key: old → new`, additions as `→ new`, removals as `old →`, and outcomes as checkable present-tense postconditions describing behavior rather than textual edits.
+- **Progressive disclosure:** order long documents in four self-contained layers—summary with totals and coverage limits, actions needed, counted groups, and detail—never folding an action, failure, or caveat.
+- **Shallow hierarchy and task-based grouping:** cap heading outlines at 2–3 levels with no skipped levels or bold pseudo-headings; group long lists by the reader's task into 2–7 counted groups (`Value (N)`) summing to the total, never `Other` or `Misc`.
+- **Concrete context:** qualify ambiguous terms at first mention, reuse one exact term per concept, omit already-established context, and name specific files, commands, flags, and values.
+- **Canonical labels and links:** refer to documents, headings, PRs, issues, and people by exact visible title verbatim with machine IDs in parentheses after (except `#N` or short SHA first for GitHub items), link anything with an address, and pin code permalinks to full commit SHAs.
 
 ## Topic references
 
