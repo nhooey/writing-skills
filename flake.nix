@@ -117,22 +117,16 @@
             ];
           };
 
-          # `nix fmt` runs nixfmt over `.nix`, prettier over `.md` / `.yaml`,
+          # `nix fmt` runs nixfmt over `.nix`, yamlfmt over `.yaml` / `.yml`,
           # and `markdown-sentence-per-line` plus `rumdl` over `.md`; the
           # module also surfaces a `checks.${system}.treefmt` so `nix flake
-          # check` fails on any unformatted or invalid file. prettier's
-          # includes are pinned to markdown and YAML so it leaves JSON, such as
-          # a skill's `evals.json`, alone. Add formatters here as other tracked
-          # file types arrive.
+          # check` fails on any unformatted or invalid file.
           treefmt = {
             projectRootFile = "flake.nix";
-            programs.nixfmt.enable = true;
-            programs.prettier.enable = true;
-            settings.formatter.prettier.includes = [
-              "*.md"
-              "*.yaml"
-              "*.yml"
-            ];
+            programs = {
+              nixfmt.enable = true;
+              yamlfmt.enable = true;
+            };
             settings.formatter.markdown-sentence-per-line = {
               command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
               includes = [ "*.md" ];
