@@ -15,25 +15,6 @@
       url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    devshell = {
-      url = "github:numtide/devshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    document-skills = {
-      url = "github:nhooey/document-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
-    };
-    # Declared explicitly so this flake owns its formatter toolchain rather
-    # than borrowing a dependency's. `document-skills` follows this input so
-    # the whole tree resolves to one version.
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -73,75 +54,30 @@
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
+      # Partition development-only outputs (`checks`, `devShells`, `formatter`)
+      # into `./dev`, keeping `devshell`, `treefmt-nix`, and `document-skills`
+      # out of the root `flake.lock` for downstream consumers.
       imports = [
-        inputs.agent-skills-nix.flakeModules.skillChecks
-        inputs.devshell.flakeModule
-        inputs.treefmt-nix.flakeModule
+        inputs.flake-parts.flakeModules.partitions
       ];
 
+      partitionedAttrs = {
+        checks = "dev";
+        devShells = "dev";
+        formatter = "dev";
+      };
+
+      partitions.dev = {
+        extraInputsFlake = ./dev;
+        module = {
+          imports = [ ./dev/flake-module.nix ];
+        };
+      };
+
       perSystem =
-        { pkgs, system, ... }:
+        { system, ... }:
         {
           packages = base.packages.${system};
-
-          devshells.default = {
-            name = "writing-skills";
-            motd = ''
-              {bold}{14}🚀 Entering writing-skills dev shell{reset}
-              Run {bold}menu{reset} to list available commands.
-            '';
-            commands = [
-              # ci
-              {
-                category = "ci";
-                name = "check";
-                help = "Run all flake checks";
-                command = "nix flake check";
-              }
-
-              # dev
-              {
-                category = "dev";
-                name = "fmt";
-                help = "Format all files with treefmt";
-                command = "nix fmt";
-              }
-
-              # maintenance
-              {
-                category = "maintenance";
-                name = "update-flake";
-                help = "Update flake.lock inputs";
-                command = "nix flake update";
-              }
-            ];
-          };
-
-          # `nix fmt` runs nixfmt over `.nix`, yamlfmt over `.yaml` / `.yml`,
-          # and `markdown-sentence-per-line` plus `rumdl` over `.md`; the
-          # module also surfaces a `checks.${system}.treefmt` so `nix flake
-          # check` fails on any unformatted or invalid file.
-          treefmt = {
-            projectRootFile = "flake.nix";
-            programs = {
-              nixfmt.enable = true;
-              yamlfmt.enable = true;
-            };
-            settings.formatter.markdown-sentence-per-line = {
-              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
-              includes = [ "*.md" ];
-            };
-            settings.formatter.rumdl = {
-              command = pkgs.lib.getExe pkgs.rumdl;
-              options = [
-                "check"
-                "--no-cache"
-                "--config"
-                "${inputs.document-skills}/skills/markdown-hygiene/.rumdl.toml"
-              ];
-              includes = [ "*.md" ];
-            };
-          };
         };
     };
 }

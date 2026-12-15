@@ -1,5 +1,4 @@
 [description]
-skill-flake = true
 trigger-first = [
   "writing-hygiene",
 ]
