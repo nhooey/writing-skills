@@ -51,13 +51,14 @@ Package outputs:
 ## Development
 
 ```bash
-nix develop            # enter the dev shell; run `menu` to list commands
-fmt                    # nixfmt over *.nix, prettier over *.md / *.yaml
-check                  # nix flake check: formatting and agent-skills-nix's skill checks
+nix flake check        # build skill packages, check formatting, and run skill checks
+nix fmt                # format *.nix with nixfmt
+nix flake update       # update flake.lock inputs
+nix develop            # enter the dev shell (nixfmt on PATH)
 ```
 
-Skill structure (frontmatter, `name`, `description`, `skillName`, and relative links) is held by agent-skills-nix's `skill-layout` and `skill-description` checks, which read their settings from [`skill-checks.toml`](skill-checks.toml).
-To run them from a checkout of agent-skills-nix rather than the version `flake.lock` pins:
+Skill structure (frontmatter, `name`, `description`, and relative links) is held by `agent-skills-nix`'s `skill-layout`, `skill-description`, and `skill-lint` checks alongside the mechanical checks (`skill-shipped-links`, `skill-budget`, `skill-scripts`, `skill-public-leak`), reading repository settings from [`skill-checks.toml`](skill-checks.toml).
+To run them from a checkout of `agent-skills-nix` rather than the version `flake.lock` pins:
 
 ```bash
 nix flake check --override-input agent-skills-nix path:<agent-skills-nix checkout> --no-write-lock-file
